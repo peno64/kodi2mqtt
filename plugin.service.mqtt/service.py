@@ -125,7 +125,7 @@ def publishdetails():
     if not player.isPlaying():
         return
     if ignorelist(mqttignore,"filepath"):
-        res=sendrpc("Player.GetItem",{"playerid":activeplayerid,"properties":["title","streamdetails","file","thumbnail","fanart"]})
+        res=sendrpc("Player.GetItem",{"playerid":activeplayerid,"properties":["title","showtitle","season","episode"]})
         if "result" in res:
             newtitle=res["result"]["item"]["title"]
             newdetail={"kodi_details":res["result"]["item"]}
